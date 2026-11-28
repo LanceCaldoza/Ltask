@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8 HTML5 Canvas Graphical Arts (200x200)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 32px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 1.5rem;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    canvas {
+      width: 200px;
+      height: 200px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+    }
+    span {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <h1>8 Graphical Arts (200×200 Canvas)</h1>
+
+  <div class="gallery">
+    <div class="card"><canvas id="art1" width="200" height="200"></canvas><span>1. Sunny Horizon</span></div>
+    <div class="card"><canvas id="art2" width="200" height="200"></canvas><span>2. Alpine Peak</span></div>
+    <div class="card"><canvas id="art3" width="200" height="200"></canvas><span>3. Friendly Bot</span></div>
+    <div class="card"><canvas id="art4" width="200" height="200"></canvas><span>4. Berry Swirl Cone</span></div>
+    <div class="card"><canvas id="art5" width="200" height="200"></canvas><span>5. Sailboat</span></div>
+    <div class="card"><canvas id="art6" width="200" height="200"></canvas><span>6. Message Card</span></div>
+    <div class="card"><canvas id="art7" width="200" height="200"></canvas><span>7. Blastoff Rocket</span></div>
+    <div class="card"><canvas id="art8" width="200" height="200"></canvas><span>8. Morning Mug</span></div>
+  </div>
+
+  <script>
+    // 1. Sunny Horizon
+    {
+      const ctx = document.getElementById("art1").getContext("2d");
+      ctx.fillStyle = "#e0f2fe";
+      ctx.fillRect(0, 0, 200, 200);
+
+      // Sun rays
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 12; i++) {
+        const angle = (i * Math.PI) / 6;
+        ctx.beginPath();
+        ctx.moveTo(100 + Math.cos(angle) * 44, 88 + Math.sin(angle) * 44);
+        ctx.lineTo(100 + Math.cos(angle) * 58, 88 + Math.sin(angle) * 58);
+        ctx.stroke();
+      }
+
+      // Sun
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath();
+      ctx.arc(100, 88, 34, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ocean waves
+      ctx.fillStyle = "#0284c7";
+      ctx.fillRect(0, 125, 200, 75);
+      ctx.strokeStyle = "#bae6fd";
+      ctx.lineWidth = 3;
+      for (let y = 145; y <= 180; y += 18) {
+        ctx.beginPath();
+        for (let x = 15; x <= 185; x += 10) {
+          const waveY = y + Math.sin(x * 0.08 + y) * 4;
+          if (x === 15) ctx.moveTo(x, waveY);
+          else ctx.lineTo(x, waveY);
+        }
+        ctx.stroke();
+      }
+    }
+
+    // 2. Alpine Peak
+    {
+      const ctx = document.getElementById("art2").getContext("2d");
+      ctx.fillStyle = "#fef3c7";
+      ctx.fillRect(0, 0, 200, 200);
+
+      // Back mountain
+      ctx.fillStyle = "#64748b";
+      ctx.beginPath();
+      ctx.moveTo(15, 165);
+      ctx.lineTo(75, 65);
+      ctx.lineTo(135, 165);
+      ctx.closePath();
+      ctx.fill();
+
+      // Front mountain
+      ctx.fillStyle = "#334155";
+      ctx.beginPath();
+      ctx.moveTo(60, 165);
+      ctx.lineTo(125, 50);
+      ctx.lineTo(190, 165);
+      ctx.closePath();
+      ctx.fill();
+
+      // Snow cap
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.moveTo(125, 50);
+      ctx.lineTo(104, 88);
+      ctx.lineTo(120, 82);
+      ctx.lineTo(125, 90);
+      ctx.lineTo(132, 82);
+      ctx.lineTo(146, 88);
+      ctx.closePath();
+      ctx.fill();
+
+      // Ground
+      ctx.fillStyle = "#16a34a";
+      ctx.fillRect(0, 165, 200, 35);
+    }
+
+    // 3. Friendly Bot
+    {
+      const ctx = document.getElementById("art3").getContext("2d");
+      ctx.fillStyle = "#ede9fe";
+      ctx.fillRect(0, 0, 200, 200);
+
+      // Antenna
+      ctx.strokeStyle = "#4f46e5";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(100, 55);
+      ctx.lineTo(100, 32);
+      ctx.stroke();
+
+      ctx.fillStyle = "#ec4899";
+      ctx.beginPath();
+      ctx.arc(100, 28, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Head
+      ctx.fillStyle = "#818cf8";
+      ctx.beginPath();
+      ctx.roundRect(45, 55, 110, 95, 18);
+      ctx.fill();
+
+      // Eyes
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(78, 92, 13, 0, Math.PI * 2);
+      ctx.arc(122, 92, 13, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#1e1b4b";
+      ctx.beginPath();
+      ctx.arc(78, 92, 6, 0, Math.PI * 2);
+      ctx.arc(122, 92, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Smile
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(100, 116, 18, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    }
+
+    // 4. Berry Swirl Cone
+    {
+      const ctx = document.getElementById("art4").getContext("2d");
+      ctx.fillStyle = "#fce7f3";
+      ctx.fillRect(0, 0, 200, 200);
+
+      // Waffle cone
+      ctx.fillStyle = "#d97706";
+      ctx.beginPath();
+      ctx.moveTo(58, 95);
+      ctx.lineTo(142, 95);
+      ctx.lineTo(100, 182);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cone grid lines
+      ctx.strokeStyle = "#b45309";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(72, 95); ctx.lineTo(118, 145);
+      ctx.moveTo(92, 95); ctx.lineTo(110, 162);
+      ctx.moveTo(128, 95); ctx.lineTo(82, 145);
+      ctx.moveTo(108, 95); ctx.lineTo(90, 162);
+      ctx.stroke();
+
+      // Scoop
+      ctx.fillStyle = "#f43f5e";
+      ctx.beginPath();
+      ctx.arc(100, 78, 42, Math.PI, 0);
+      ctx.lineTo(142, 95);
+      ctx.lineTo(58, 95);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cherry
+      ctx.fillStyle = "#9f1239";
+      ctx.beginPath();
+      ctx.arc(100, 34, 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 5. Sailboat
+    {
+      const ctx = document.getElementById("art5").getContext("2d");
+      ctx.fillStyle = "#e0f7fa";
+      ctx.fillRect(0, 0, 200, 200);
+
+      // Mast
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(102, 40);
+      ctx.lineTo(102, 135);
+      ctx.stroke();
+
+      // Main sail
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.moveTo(105, 45);
+      ctx.lineTo(155, 128);
+      ctx.lineTo(105, 128);
+      ctx.closePath();
+      ctx.fill();
+
+      // Jib sail
+      ctx.fillStyle = "#facc15";
+      ctx.beginPath();
+      ctx.moveTo(99, 58);
+      ctx.lineTo(52, 128);
+      ctx.lineTo(99, 128);
+      ctx.closePath();
+      ctx.fill();
+
+      // Hull
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath();
+      ctx.moveTo(40, 134);
+      ctx.lineTo(160, 134);
+      ctx.lineTo(142, 158);
+      ctx.lineTo(58, 158);
+      ctx.closePath();
+      ctx.fill();
+
+      // Water
+      ctx.fillStyle = "#0ea5e9";
+      ctx.fillRect(0, 158, 200, 42);
+    }
+
+    // 6. Message Card
+    {
+      const ctx = document.getElementById("art6").getContext("2d");
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillRect(0, 0, 200, 200);
+
+      // Envelope body
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#3b82f6";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(32, 55, 136, 90, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Flap
+      ctx.fillStyle = "#dbeafe";
+      ctx.beginPath();
+      ctx.moveTo(32, 57);
+      ctx.lineTo(100, 108);
+      ctx.lineTo(168, 57);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Badge
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath();
+      ctx.arc(162, 60, 14, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 7. Blastoff Rocket
+    {
+      const ctx = document.getElementById("art7").getContext("2d");
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, 200, 200);
+
+      // Stars
+      ctx.fillStyle = "#fde047";
+      const stars = [[30, 35], [165, 30], [170, 115], [35, 140], [150, 170]];
+      stars.forEach(([x, y]) => {
+        ctx.beginPath();
+        ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Flame
+      ctx.fillStyle = "#f97316";
+      ctx.beginPath();
+      ctx.moveTo(86, 142);
+      ctx.lineTo(100, 180);
+      ctx.lineTo(114, 142);
+      ctx.closePath();
+      ctx.fill();
+
+      // Fins
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath();
+      ctx.moveTo(80, 112); ctx.lineTo(58, 142); ctx.lineTo(80, 142); ctx.closePath();
+      ctx.moveTo(120, 112); ctx.lineTo(142, 142); ctx.lineTo(120, 142); ctx.closePath();
+      ctx.fill();
+
+      // Body
+      ctx.fillStyle = "#f8fafc";
+      ctx.beginPath();
+      ctx.roundRect(80, 42, 40, 100, 20);
+      ctx.fill();
+
+      // Window
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.arc(100, 82, 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 8. Morning Mug
+    {
+      const ctx = document.getElementById("art8").getContext("2d");
+      ctx.fillStyle = "#fffbeb";
+      ctx.fillRect(0, 0, 200, 200);
+
+      // Steam lines
+      ctx.strokeStyle = "#9ca3af";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      [78, 100, 122].forEach((x, idx) => {
+        ctx.beginPath();
+        ctx.moveTo(x, 68);
+        ctx.quadraticCurveTo(x + (idx % 2 === 0 ? 6 : -6), 52, x, 38);
+        ctx.stroke();
+      });
+
+      // Handle
+      ctx.strokeStyle = "#78350f";
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.arc(144, 116, 20, -Math.PI / 2, Math.PI / 2);
+      ctx.stroke();
+
+      // Mug body
+      ctx.fillStyle = "#92400e";
+      ctx.beginPath();
+      ctx.roundRect(56, 82, 88, 74, [6, 6, 24, 24]);
+      ctx.fill();
+
+      // Saucer
+      ctx.fillStyle = "#d97706";
+      ctx.beginPath();
+      ctx.roundRect(42, 158, 116, 10, 5);
+      ctx.fill();
+    }
+  </script>
+</body>
+</html>
